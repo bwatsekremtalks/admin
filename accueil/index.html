@@ -94,7 +94,7 @@ h2{font-weight:900;font-size:clamp(32px,4.4vw,56px);line-height:1.02;letter-spac
 .reveal.vis{opacity:1;transform:none}
 
 /* chiffres */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px 26px;position:relative;overflow:hidden}
 .stat::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(138,208,79,.22),transparent 70%)}
 .stat b{display:block;font-weight:900;font-size:clamp(44px,5vw,64px);letter-spacing:-.04em;line-height:1;color:var(--navy)}
@@ -115,8 +115,27 @@ h2{font-weight:900;font-size:clamp(32px,4.4vw,56px);line-height:1.02;letter-spac
 .btn.line{padding:15px 26px;color:#fff;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
 .btn.line:hover{background:rgba(255,255,255,.14)}
 
+/* intervenants */
+.speakers{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sp{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.sp:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(13,45,74,.14)}
+.sp .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#dde6f0}
+.sp .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.sp:hover .ph img{transform:scale(1.05)}
+.sp .ph em{position:absolute;left:12px;top:12px;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--lime);color:var(--navy);padding:6px 10px;border-radius:999px}
+.sp .nm{padding:16px 18px 20px;display:grid;gap:3px}
+.sp .nm b{font-size:18px;letter-spacing:-.01em}
+.sp .nm span{font-size:14.5px;color:var(--muted)}
+.sp .nm span:last-child{color:var(--deep);font-weight:700}
+
 /* témoignages */
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stars{display:flex;gap:3px}.stars svg{width:17px;height:17px;fill:#F5B400}
+.av{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px;background:#eaf6df;color:var(--deep)}
+.score{display:flex;align-items:center;gap:14px}
+.score>b{font-weight:900;font-size:54px;letter-spacing:-.04em;line-height:1}.score small{font-size:22px;color:var(--muted)}
+.score span{display:block;font-size:14px;color:var(--muted);margin:4px 0}
+.score a{font-weight:800;color:var(--deep);font-size:15px}
 .q{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:22px}
 .q svg.mark{width:34px;height:34px;color:var(--lime)}
 .q p{font-size:17.5px;line-height:1.55;flex:1}
@@ -125,8 +144,14 @@ h2{font-weight:900;font-size:clamp(32px,4.4vw,56px);line-height:1.02;letter-spac
 .who b{display:block;font-size:16px}.who span{font-size:14px;color:var(--muted)}
 
 /* partenaires */
-.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.logo{height:92px;border-radius:18px;border:1.5px dashed #c9d5e3;background:#fff;display:grid;place-items:center;color:#9aabbf;font-weight:700;font-size:13px;text-align:center;padding:8px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pcol{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px}
+.pcol h3{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.logos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.logo{height:130px;border-radius:18px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;padding:14px;transition:box-shadow .3s}
+.logo:hover{box-shadow:0 14px 30px rgba(13,45,74,.1)}
+.logo img{max-height:100px;max-width:100%;width:auto;height:auto;object-fit:contain}
+.logo img.wide{max-height:54px}
 
 /* inscription */
 .sign{position:relative;overflow:hidden;border-radius:36px;color:#fff;isolation:isolate;padding:clamp(34px,6vw,72px)}
@@ -159,9 +184,10 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;bo
 
 
 @media (max-width:960px){
-  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(3,1fr)}
   .quotes{grid-template-columns:1fr}
-  .logos{grid-template-columns:repeat(3,1fr)}
+  .speakers{grid-template-columns:repeat(2,1fr)}
+  .pgrid{grid-template-columns:1fr}
   .sign .grid{grid-template-columns:1fr}
   .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
   .b1,.b6,.b7{grid-column:span 2}.b1,.b5{grid-row:span 1}
@@ -169,7 +195,9 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;bo
 @media (max-width:600px){
   .chip{font-size:11px;letter-spacing:.08em}
   .dark{border-radius:30px}
-  .stat{padding:22px 18px}.stat>span{font-size:14px}
+  .stat{padding:20px 14px}.stat>span{font-size:13.5px}.stat b{font-size:38px}
+  .speakers{gap:12px}.sp .nm{padding:12px 12px 14px}.sp .nm b{font-size:16px}.sp .nm span{font-size:13px}
+  .logo{height:100px}.logo img{max-height:72px}.logo img.wide{max-height:40px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -215,13 +243,25 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;bo
 <section class="s"><div class="in">
   <div class="head reveal">
     <div><span class="eyebrow">La 1re édition en chiffres</span><h2>Une première qui a rempli la salle.</h2></div>
-    <span class="ex">Chiffres d’exemple · à remplacer</span>
   </div>
   <div class="stats">
-    <div class="stat reveal"><b><span data-n="350">0</span><i>+</i></b><span>participants dans la salle</span></div>
-    <div class="stat reveal"><b><span data-n="6">0</span></b><span>intervenants et modératrices</span></div>
-    <div class="stat reveal"><b><span data-n="4">0</span><i>h</i></b><span>de conversations et d’échanges</span></div>
-    <div class="stat reveal"><b><span data-n="200">0</span><i>+</i></b><span>certificats de participation</span></div>
+    <div class="stat reveal"><b><span data-n="250">0</span><i>+</i></b><span>participants dans la salle</span></div>
+    <div class="stat reveal"><b><span data-n="4">0</span></b><span>intervenants et modératrices</span></div>
+    <div class="stat reveal"><b><span data-n="3">0</span><i>h</i></b><span>de conversations et d’échanges</span></div>
+  </div>
+</div></section>
+
+<!-- ================= INTERVENANTS ================= -->
+<section class="s" id="intervenants" style="padding-top:0"><div class="in">
+  <div class="head reveal">
+    <div><span class="eyebrow">Édition 01 · 22 novembre 2026</span><h2>Ils sont intervenus à Bwat Sekrèm Talks.</h2></div>
+    <p>Autour d’un sujet : « Du potentiel à la performance : comment se démarquer dans le monde professionnel ? »</p>
+  </div>
+  <div class="speakers">
+    <article class="sp reveal"><div class="ph"><img src="intervenants/woodmy.jpg" alt="Woodmy Jean-Baptiste" loading="lazy" style="object-position:38% 30%"></div><div class="nm"><b>Woodmy Jean-Baptiste</b><span>Co-fondateur &amp; CEO</span><span>Zero Loss Consulting · Haiti Talent Lab</span></div></article>
+    <article class="sp reveal"><div class="ph"><img src="intervenants/sebastien.jpg" alt="Sebastien Douyon" loading="lazy" style="object-position:50% 25%"></div><div class="nm"><b>Sebastien Douyon</b><span>Directeur de Ventes</span><span>Compagnie des Tabacs Comme Il Faut</span></div></article>
+    <article class="sp reveal"><div class="ph"><img src="intervenants/nickelson.jpg" alt="Nickelson Duval" loading="lazy" style="object-position:50% 20%"></div><div class="nm"><b>Nickelson Duval</b><span>CEO</span><span>Pinacle Trucks &amp; Solutions</span></div></article>
+    <article class="sp reveal"><div class="ph"><img src="intervenants/stevela.jpg" alt="Stevela Joseph" loading="lazy" style="object-position:50% 20%"><em>Modératrice</em></div><div class="nm"><b>Stevela Joseph</b><span>Manager des Opérations</span><span>Bwat Sekrèm</span></div></article>
   </div>
 </div></section>
 
@@ -244,34 +284,34 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;bo
   <div class="more"><a class="btn line" href="#">Voir toutes les photos →</a></div>
 </div></section>
 
-<!-- ================= TÉMOIGNAGES ================= -->
+<!-- ================= AVIS ================= -->
 <section class="s"><div class="in">
   <div class="head reveal">
-    <div><span class="eyebrow">Ils y étaient</span><h2>Ce qu’en disent les participants.</h2></div>
-    <span class="ex">Textes et noms d’exemple · à remplacer</span>
+    <div><span class="eyebrow">Vos avis</span><h2>Ce qu’en disent les participants.</h2></div>
+    <div class="score"><b>4,9<small>/5</small></b><div><div class="stars"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></div><span>Note moyenne · 12 avis</span><a href="/avis">Lire tous les avis →</a></div></div>
   </div>
   <div class="quotes">
-    <figure class="q reveal"><svg class="mark" viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a3 3 0 0 0-3 3v4h5v5h2V7zm11 0h-4a3 3 0 0 0-3 3v4h5v5h2V7z"/></svg>
-      <p>« Témoignage d’une participante : ce qu’elle a appris, ce qui l’a marquée, et pourquoi elle reviendra à la 2e édition. »</p>
-      <figcaption class="who"><img src="hd/ene10.jpg" alt=""><div><b>Prénom Nom</b><span>Participante · Étudiante</span></div></figcaption></figure>
-    <figure class="q reveal"><svg class="mark" viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a3 3 0 0 0-3 3v4h5v5h2V7zm11 0h-4a3 3 0 0 0-3 3v4h5v5h2V7z"/></svg>
-      <p>« Témoignage court, deux ou trois phrases maximum, avec un détail concret sur une intervention ou une rencontre faite pendant l’événement. »</p>
-      <figcaption class="who"><img src="hd/ene6.jpg" alt=""><div><b>Prénom Nom</b><span>Participante · Jeune professionnelle</span></div></figcaption></figure>
-    <figure class="q reveal"><svg class="mark" viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a3 3 0 0 0-3 3v4h5v5h2V7zm11 0h-4a3 3 0 0 0-3 3v4h5v5h2V7z"/></svg>
-      <p>« Témoignage d’un participant sur l’ambiance, la qualité des échanges et l’envie de voir Bwat Sekrèm Talks grandir. »</p>
-      <figcaption class="who"><img src="hd/ene1.jpg" alt=""><div><b>Prénom Nom</b><span>Participante · Entrepreneure</span></div></figcaption></figure>
+    <figure class="q reveal"><p>« Cette première édition de Bwat Sekrèm Talks a été une véritable master class, d'un très haut niveau. De l'organisation au calibre des intervenants, tout était parfait. »</p><figcaption class="who"><i class="av">JT</i><div><b>Jean-Yvenel Théodore</b><span>Professionnel</span></div></figcaption></figure>
+    <figure class="q reveal"><div class="stars"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></div><p>« Mwen sòti nan aktivite sa a ak yon lespwi ki pi rich, yon kanè nòt ki byen ranpli, epi sitou ak nouvo refleksyon ak konesans. »</p><figcaption class="who"><i class="av">DL</i><div><b>Davidson Luckson</b><span>Étudiant</span></div></figcaption></figure>
+    <figure class="q reveal"><div class="stars"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></div><p>« Participer à Bwat Sekrèm Talks a été une expérience très enrichissante pour moi. J'ai eu l'occasion de rencontrer de nouvelles personnes et d'échanger avec des participants inspirants. »</p><figcaption class="who"><i class="av">RD</i><div><b>Romélus Didley</b><span>Professionnel</span></div></figcaption></figure>
+    <figure class="q reveal"><p>« Merci à vous d'avoir pensé à une telle opportunité pour nous, les universitaires… J'attends déjà le second événement. »</p><figcaption class="who"><i class="av">LF</i><div><b>Leslyne Ferdinand</b><span>Participante</span></div></figcaption></figure>
+    <figure class="q reveal"><div class="stars"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></div><p>« À propos des intervenants : ils sont doués dans leur domaine respectif. J'ai beaucoup appris et mettrai ces informations en pratique. »</p><figcaption class="who"><i class="av">AW</i><div><b>Ad Wilkings Gabriel</b><span>Professionnel</span></div></figcaption></figure>
+    <figure class="q reveal"><div class="stars"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></div><p>« Se te yon eksperyans ekstraòdinè, chaje ak bèl moman, aprantisaj, rankont ak pataj. »</p><figcaption class="who"><i class="av">R</i><div><b>Ruthline</b><span>Bénévole</span></div></figcaption></figure>
   </div>
 </div></section>
 
 <!-- ================= PARTENAIRES ================= -->
 <section class="s" style="padding-top:0"><div class="in">
   <div class="head reveal">
-    <div><span class="eyebrow">Partenaires</span><h2>Ils ont rendu la 1re édition possible.</h2></div>
-    <span class="ex">Logos à ajouter</span>
+    <div><span class="eyebrow">Ils nous ont soutenus</span><h2>Ils ont rendu la 1re édition possible.</h2></div>
   </div>
-  <div class="logos reveal">
-    <div class="logo">Logo partenaire</div><div class="logo">Logo partenaire</div><div class="logo">Logo partenaire</div>
-    <div class="logo">Logo partenaire</div><div class="logo">Logo partenaire</div><div class="logo">Logo partenaire</div>
+  <div class="pgrid reveal">
+    <div class="pcol"><h3>Partenaires</h3><div class="logos">
+      <a class="logo" href="/partenaires"><img src="logos/zero-loss.jpg" alt="Zero Loss Consulting"></a>
+      <a class="logo" href="/partenaires"><img src="logos/mache-lokal-no.jpg" alt="Mache Lokal Nò"></a></div></div>
+    <div class="pcol"><h3>Sponsors</h3><div class="logos">
+      <div class="logo"><img src="logos/univers-cell-ecran.png" alt="Univers-Cell Écran" class="wide"></div>
+      <div class="logo"><img src="logos/univers-cell.png" alt="Univers-Cell" class="wide"></div></div></div>
   </div>
 </div></section>
 

@@ -62,7 +62,7 @@ const T={
 3:{a:'#4FB3F0',t:'Inno<em>vation</em>',tag:'Ce qui change vraiment le travail, pas ce qui fait seulement du bruit.',kw:['Expérimenter','Changer le travail','Oser'],img:'mod6',pos:'50% 25%'},
 4:{a:'#A78BFA',t:'Intelligence <em>artificielle</em>',tag:'Des outils concrets, des limites claires, des usages utiles au quotidien.',kw:['Outils concrets','Limites claires','Usages utiles'],img:'pub8',pos:'50% 40%',fs:'112px'},
 5:{a:'#FF8A5B',t:'Développement <em>professionnel</em>',tag:'Carrières, compétences, mobilité — et ce que personne n’écrit dans une fiche de poste.',kw:['Carrières','Compétences','Mobilité'],img:'ene4',pos:'50% 35%',fs:'104px'}};
-const i=+(new URLSearchParams(location.search).get('t')||1), d=T[i], p=document.getElementById('p');
+const q=new URLSearchParams(location.search),i=+(q.get('t')||1), d=Object.assign({},T[i],q.get('img')?{img:q.get('img'),pos:q.get('pos')}:{}), p=document.getElementById('p');
 p.style.setProperty('--a',d.a); if(d.fs)p.style.setProperty('--fs',d.fs);
 const ph=document.getElementById('ph');ph.style.backgroundImage=`url(${d.img}.jpg)`;ph.style.backgroundPosition=d.pos;
 document.getElementById('n1').textContent='0'+i;document.getElementById('num').textContent='0'+i;

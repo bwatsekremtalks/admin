@@ -34,6 +34,9 @@ h1 em{font-style:normal;color:var(--a)}
 .dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.25)}
 .dots i.on{width:40px;border-radius:12px;background:var(--a)}
 .url{font:700 22px 'DM Sans';letter-spacing:.02em}
+.why{margin-top:34px;max-width:900px;border-left:5px solid var(--a);background:rgba(255,255,255,.06);border-radius:0 18px 18px 0;padding:22px 28px}
+.why b{display:block;font:700 18px 'DM Sans';letter-spacing:.2em;color:var(--a);margin-bottom:10px}
+.why p{font:500 27px/1.38 'DM Sans';color:#fff;text-wrap:pretty}
 </style></head><body>
 <div class="p" id="p">
  <div class="ph" id="ph"></div>
@@ -69,4 +72,6 @@ document.getElementById('n1').textContent='0'+i;document.getElementById('num').t
 document.getElementById('t').innerHTML=d.t;document.getElementById('tag').textContent=d.tag;
 document.getElementById('kw').innerHTML=d.kw.map(k=>`<span>${k}</span>`).join('');
 document.getElementById('dots').innerHTML=[1,2,3,4,5].map(k=>`<i class="${k==i?'on':''}"></i>`).join('');
+const WHY={"1": "Parce qu’une équipe bien dirigée garde ses talents et transforme les efforts de chacun en résultats collectifs.", "2": "Parce qu’il n’est pas nécessaire d’avoir un titre pour diriger : savoir inspirer et rassembler fait la différence, à tous les niveaux.", "3": "Parce que les métiers évoluent vite : ceux qui savent remettre en question leurs façons de faire restent utiles et recherchés.", "4": "Parce que l’IA transforme déjà de nombreux métiers : la comprendre, c’est l’utiliser à votre avantage plutôt que la subir.", "5": "Parce que le diplôme ouvre la porte, mais ce sont vos compétences et vos choix qui construisent votre carrière."};
+if(new URLSearchParams(location.search).get('why')){document.getElementById('kw').outerHTML=`<div class="why"><b>POURQUOI CE THÈME ?</b><p>${WHY[i]}</p></div>`;document.querySelector('.tag').style.marginTop='24px';}
 </script></body></html>

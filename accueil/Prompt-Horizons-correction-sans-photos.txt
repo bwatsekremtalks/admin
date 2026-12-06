@@ -1,0 +1,24 @@
+Dans la première section (hero) de la page d'accueil, fais les modifications suivantes. Ne touche à rien d'autre sur la page.
+
+1. Supprime complètement les 3 photos de style polaroid (« Salle comble », « Des voix inspirantes », « Talents reconnus ») ainsi que le pictogramme de bulle décoratif derrière elles. Il ne doit plus y avoir de colonne de droite.
+
+2. Réorganise la section en UNE seule colonne CENTRÉE, au milieu de l'écran, par-dessus la vidéo de fond (garde la vidéo, le zoom lent, le grain et les halos de couleur) :
+   - largeur maximale du contenu : environ 980 px, centrée horizontalement et verticalement dans la section ;
+   - tout le texte est centré (text-align: center) ;
+   - dans l'ordre : la pastille « 1re édition · Salle comble · 22 novembre 2026 », le titre, le paragraphe, les deux boutons, puis la ligne d'infos (lieu + certificats) ;
+   - la bande de photos qui défile reste tout en bas de la section, sur toute la largeur.
+
+3. Titre « Merci d'avoir fait de la 1re édition un succès. » : plus grand puisqu'il a toute la largeur, taille fluide clamp(40px, min(7.2vw, 10vh), 104px), graisse 900, interligne 0.96, text-wrap: balance, légère ombre (text-shadow: 0 6px 40px rgba(0,0,0,.35)). Garde « succès. » en vert lime #8AD04F avec son trait dessiné en dessous, et l'apparition mot par mot.
+
+4. Paragraphe : centré, largeur maximale 640 px, text-wrap: balance, couleur #e1edf9. Mets une espace insécable entre « 2e » et « édition » pour que le mot « édition. » ne se retrouve pas seul sur la dernière ligne.
+
+5. Boutons « Voir le récap » et « Rester informé·e pour la 2e édition » : centrés côte à côte (justify-content: center). Sur mobile, ils restent l'un sous l'autre en pleine largeur.
+
+6. Ligne d'infos (Auditorium Oswald Durand, Cap-Haïtien · Certificats disponibles · Mon certificat →) : centrée.
+
+7. Remplace le dégradé sombre (actuellement plus foncé à gauche) par un dégradé adapté à un texte centré :
+   background:
+     radial-gradient(ellipse 70% 60% at 50% 46%, rgba(7,26,48,.72) 0%, rgba(7,26,48,.5) 60%, rgba(7,26,48,.35) 100%),
+     linear-gradient(180deg, rgba(7,26,48,.55) 0%, rgba(7,26,48,.15) 30%, rgba(7,26,48,.2) 60%, rgba(7,26,48,.96) 100%);
+
+Référence visuelle à reproduire : https://bwatsekremtalks.github.io/admin/accueil/

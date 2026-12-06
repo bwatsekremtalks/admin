@@ -34,57 +34,54 @@ img{display:block;max-width:100%}
 @media (max-width:1020px){.links{display:none}}
 @media (max-width:560px){.pill.dark{display:none}.pill{padding:11px 16px;font-size:14px}}
 
-/* ---------- HERO ---------- */
-.hero{position:relative;min-height:calc(100svh - 76px);overflow:hidden;color:#fff;display:flex;flex-direction:column;border-radius:0 0 44px 44px;isolation:isolate;background:var(--navy2)}
-.slides{position:absolute;inset:0;z-index:-3}
-.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.6s ease}
-.slides img.on{opacity:1;animation:kb 9s ease-out forwards}
-@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.13) translate(-1%,-1%)}}
-.shade{position:absolute;inset:0;z-index:-2;
-  background:radial-gradient(ellipse 70% 60% at 50% 46%,rgba(7,26,48,.74) 0%,rgba(7,26,48,.52) 60%,rgba(7,26,48,.38) 100%),
-             linear-gradient(180deg,rgba(7,26,48,.55) 0%,rgba(7,26,48,.15) 30%,rgba(7,26,48,.2) 60%,rgba(7,26,48,.96) 100%)}
-.grain{position:absolute;inset:-50%;z-index:-1;opacity:.07;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
-@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
-.glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(80px);opacity:.5;pointer-events:none}
-.glow.g1{width:560px;height:560px;left:-180px;top:-160px;background:radial-gradient(circle,rgba(138,208,79,.45),transparent 70%)}
-.glow.g2{width:640px;height:640px;right:-200px;bottom:-260px;background:radial-gradient(circle,rgba(60,140,210,.5),transparent 70%)}
+/* ---------- HERO (modèle 3 : clair, vidéo encadrée) ---------- */
+.hero{position:relative;isolation:isolate;background:radial-gradient(700px 500px at 90% 20%,rgba(138,208,79,.22),transparent 60%),linear-gradient(#fff,var(--bg))}
+.hero .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center;min-height:calc(100svh - 76px);padding:clamp(30px,5vh,56px) 0}
+.htxt{display:flex;flex-direction:column;gap:20px}
+.chip{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:9px 16px 9px 12px;border-radius:999px;background:#eaf6df;color:var(--deep);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(93,176,51,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(93,176,51,0)}100%{box-shadow:0 0 0 0 rgba(93,176,51,0)}}
+h1{font-weight:900;font-size:clamp(38px,4.6vw,68px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--green)}
+.lead{color:var(--muted);font-size:clamp(16px,1.35vw,18.5px);line-height:1.55;max-width:540px}
+/* formulaire du hero : e-mail + WhatsApp */
+.hform{max-width:560px;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:10px;box-shadow:0 14px 40px rgba(13,45,74,.1);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.fld{min-width:0;display:flex;align-items:center;gap:8px;height:52px;border-radius:14px;background:var(--bg);padding:0 14px;border:1.5px solid transparent;transition:border-color .2s}
+.fld:focus-within{border-color:var(--lime);background:#fff}
+.fld svg{width:19px;height:19px;flex:none;color:var(--muted)}
+.fld.wa svg{color:#25D366}
+.fld b{font-weight:700;font-size:15px;color:var(--navy)}
+.fld input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 16px "DM Sans",sans-serif;color:var(--navy)}
+.hform button{grid-column:1/-1;height:54px;border:0;border-radius:14px;background:var(--navy);color:#fff;font:800 16.5px "DM Sans",sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.hform button:hover{background:#15425F;transform:translateY(-1px)}
+.hok{display:none;grid-column:1/-1;text-align:center;padding:14px;font-weight:800;color:var(--deep)}
+.hform.sent>*:not(.hok){display:none}.hform.sent .hok{display:block}
+.note{font-size:13px;color:var(--muted);margin-top:-8px}
+.proof{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:14.5px}
+.faces{display:flex;flex:none}
+.faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid #fff;margin-left:-10px}
+.faces img:first-child{margin-left:0}
+.stage{position:relative}
+.stage::before{content:"";position:absolute;inset:-18px -18px 18px 18px;border-radius:36px;background:linear-gradient(135deg,var(--lime),#3c8cd2);z-index:-1;transform:rotate(2.5deg)}
+.vbox{position:relative;overflow:hidden;background:#000;border-radius:30px;aspect-ratio:16/10;box-shadow:0 40px 80px rgba(13,45,74,.3)}
+.vbox video{display:block;width:100%;height:100%;object-fit:cover}
+.ctrl{position:absolute;right:16px;bottom:16px;display:flex;gap:10px;z-index:3}
+.ctrl button{width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(7,26,48,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;display:grid;place-items:center;cursor:pointer}
+.ctrl svg{width:22px;height:22px}
+.tip{position:absolute;right:136px;bottom:16px;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:var(--lime);color:var(--navy);font:800 14px "DM Sans",sans-serif;border:0;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.3);animation:bob 2.4s ease-in-out infinite}
+.tip svg{width:18px;height:18px}.tip.hide{display:none}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18);z-index:3}
+.bar i{display:block;height:100%;width:0;background:var(--lime)}
+.badge{position:absolute;left:-22px;bottom:34px;z-index:4;background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 20px 40px rgba(13,45,74,.2);display:flex;gap:12px;align-items:center;font-weight:800;font-size:15px}
+.badge i{width:38px;height:38px;border-radius:12px;background:var(--lime);display:grid;place-items:center;font-style:normal}
+.badge i svg{width:20px;height:20px;color:var(--navy)}
+.badge small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+@media (max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr);min-height:0}.stage{margin:26px 10px 0}.badge{left:8px;top:-22px;bottom:auto;padding:10px 14px;font-size:14px}}
+@media (max-width:520px){.hform{grid-template-columns:minmax(0,1fr)}.tip{right:auto;left:12px;bottom:12px}.ctrl{right:12px;bottom:12px}}
 
-.wrap{width:min(980px,100% - 32px);margin:0 auto;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(36px,7vh,80px) 0 clamp(24px,4vh,44px)}
-.chip{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#e9f3ff}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(138,208,79,.7);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(138,208,79,0)}100%{box-shadow:0 0 0 0 rgba(138,208,79,0)}}
-h1{font-weight:900;font-size:clamp(40px,min(7.2vw,10vh),104px);line-height:.96;letter-spacing:-.04em;margin:22px 0 20px;text-wrap:balance;text-shadow:0 6px 40px rgba(0,0,0,.35)}
-h1 .w{display:inline-block;opacity:0;transform:translateY(28px);filter:blur(8px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes rise{to{opacity:1;transform:none;filter:none}}
-.hl{position:relative;color:var(--lime);white-space:nowrap}
-.hl svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.36em;overflow:visible}
-.hl path{fill:none;stroke:var(--lime);stroke-width:7;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.1s 1.5s cubic-bezier(.6,.1,.2,1) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;color:#e1edf9;max-width:640px;margin:0 auto;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.4)}
-.lead b{color:#fff}
-
-/* formulaire e-mail du hero */
-.hform{display:flex;gap:6px;width:min(560px,100%);margin:clamp(20px,3.6vh,34px) auto 0;padding:6px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.25)}
-.hform input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:500 16px "DM Sans",sans-serif;padding:0 8px 0 20px}
-.hform input::placeholder{color:#c6d7ea}
-.hform button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:800 16px "DM Sans",sans-serif;border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s}
-.hform button{background:var(--lime);color:var(--navy);padding:15px 24px;box-shadow:0 10px 26px rgba(138,208,79,.35);white-space:nowrap}
-.hform button:hover,.btn:hover{transform:translateY(-2px)}
-.note{font-size:13px;color:#a9c0d9;margin-top:10px}
-.sub{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 26px;margin-top:clamp(16px,3vh,28px)}
-.play{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:16px;color:#fff;background:none;border:0;cursor:pointer;font-family:inherit}
-.play .ic{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;position:relative}
-.play .ic::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.45);animation:ring 1.8s infinite}
-@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
-.play small{display:block;font-weight:500;font-size:13px;color:#a9c0d9;text-align:left}
-.meta{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:#bcd2ea}
-.meta svg{width:18px;height:18px;color:var(--lime)}
-
-.reel{position:relative;padding:0 0 30px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.track{display:flex;gap:14px;width:max-content;animation:slide 60s linear infinite}
-.track img{height:clamp(70px,11vh,112px);aspect-ratio:3/2;object-fit:cover;border-radius:14px;border:2px solid rgba(255,255,255,.14)}
-@keyframes slide{to{transform:translateX(-50%)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:800 16px "DM Sans",sans-serif;border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
 
 /* ---------- sections ---------- */
 section.s{padding:clamp(64px,10vw,120px) 0}
@@ -160,11 +157,6 @@ form.card.sent>*:not(.ok){display:none}form.card.sent .ok{display:block}
 footer{padding:46px 0 60px;color:var(--muted);font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:26px}
 
-/* fenêtre vidéo */
-.modal{position:fixed;inset:0;background:rgba(4,14,26,.86);backdrop-filter:blur(8px);display:none;place-items:center;z-index:50;padding:16px}
-.modal.on{display:grid}
-.modal video{width:min(1100px,100%);aspect-ratio:16/9;border-radius:18px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.close{position:absolute;top:18px;right:20px;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--navy);font-size:26px;border:0;cursor:pointer}
 
 @media (max-width:960px){
   .stats{grid-template-columns:repeat(2,1fr)}
@@ -176,16 +168,10 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;bo
 }
 @media (max-width:600px){
   .chip{font-size:11px;letter-spacing:.08em}
-  .hero{border-radius:0 0 30px 30px}
-  .hform{flex-direction:column;border-radius:24px;padding:8px}
-  .hform input{height:50px;padding:0 14px;text-align:center}
-  .hform button{width:100%}
-  .track img{height:78px}
-  .note{padding:0 8px}
   .dark{border-radius:30px}
   .stat{padding:22px 18px}.stat>span{font-size:14px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}h1 .w,.reveal{opacity:1;transform:none;filter:none}.hl path{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -200,31 +186,30 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;bo
 </header>
 
 <!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="slides" id="slides">
-    <img class="on" src="hd/pub1.jpg" alt=""><img src="hd/duv1.jpg" alt=""><img src="hd/mod4.jpg" alt=""><img src="hd/pub6.jpg" alt="">
-  </div>
-  <div class="shade"></div><div class="grain"></div><div class="glow g1"></div><div class="glow g2"></div>
-
-  <div class="wrap"><div style="width:100%">
-    <span class="chip"><span class="dot"></span>1re édition · Salle comble · 22 novembre 2026</span>
-    <h1 id="h1">Merci d’avoir fait de la 1re&nbsp;édition un <span class="hl">succès.<svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M4 20 C 70 6, 150 4, 296 14"/></svg></span></h1>
-    <p class="lead">Des conversations qui interrogent le travail et font grandir les talents. <b>Ce n’était qu’un début&nbsp;:</b> soyez les premiers informés de la 2e&nbsp;édition.</p>
-
+<section class="hero"><div class="in">
+  <div class="htxt">
+    <span class="chip"><span class="dot"></span>1re édition · 22 novembre 2026</span>
+    <h1>Merci d’avoir fait de la 1re&nbsp;édition un <em>succès.</em></h1>
+    <p class="lead">Une salle comble à l’Auditorium Oswald Durand, des voix inspirantes et des talents reconnus. Ce n’était qu’un début&nbsp;: la 2e&nbsp;édition se prépare.</p>
     <form class="hform" id="hform">
-      <input type="email" required placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail" id="hmail">
-      <button type="submit">Être informé·e</button>
+      <label class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input type="email" required placeholder="Votre e-mail" aria-label="Votre adresse e-mail" autocomplete="email"></label>
+      <label class="fld wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg><b>+509</b><input type="tel" required inputmode="tel" pattern="[0-9 ]{8,11}" placeholder="WhatsApp" aria-label="Votre numéro WhatsApp" autocomplete="tel-national"></label>
+      <button type="submit">Être informé·e de la 2e édition</button>
+      <div class="hok">✓ Merci, c’est noté&nbsp;! Vous serez parmi les premiers informés.</div>
     </form>
-    <p class="note">Une annonce par e-mail, pas de spam. Désinscription en un clic.</p>
-
-    <div class="sub">
-      <button class="play" id="open"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="#0D2D4A"/></svg></span><span>Voir le récap<small>La 1re édition en 3 minutes</small></span></button>
-      <span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Auditorium Oswald Durand, Cap-Haïtien</span>
+    <p class="note">Annonces par e-mail et WhatsApp uniquement. Pas de spam, désinscription à tout moment.</p>
+    <div class="proof"><span class="faces"><img src="hd/ene10.jpg" alt=""><img src="hd/ene6.jpg" alt=""><img src="hd/ene1.jpg" alt=""><img src="hd/ene12.jpg" alt=""></span>Rejoignez la communauté Bwat Sekrèm Talks</div>
+  </div>
+  <div class="stage">
+    <div class="vbox">
+      <video id="v" autoplay muted loop playsinline preload="auto" poster="../recap/recap-apercu.jpg"><source src="../recap/recap-1re-edition.mp4#t=4.5" type="video/mp4"></video>
+      <button class="tip" id="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Activer le son</button>
+      <div class="ctrl"><button id="pp" aria-label="Pause"></button><button id="snd" aria-label="Activer le son"></button></div>
+      <div class="bar"><i id="pg"></i></div>
     </div>
-  </div></div>
-
-  <div class="reel" aria-hidden="true"><div class="track" id="track"></div></div>
-</section>
+    <a class="badge" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></i><div>Certificats disponibles<small>Téléchargez le vôtre</small></div></a>
+  </div>
+</div></section>
 
 <!-- ================= CHIFFRES ================= -->
 <section class="s"><div class="in">
@@ -298,15 +283,16 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;bo
       <div>
         <span class="eyebrow">2e édition</span>
         <h2>Soyez les premiers informés.</h2>
-        <p class="t">Laissez votre adresse e-mail : vous recevrez la date, le thème et l’ouverture des inscriptions de la 2e édition avant tout le monde.</p>
+        <p class="t">Laissez votre e-mail et votre numéro WhatsApp : vous recevrez la date, le thème et l’ouverture des inscriptions de la 2e édition avant tout le monde.</p>
         <ul class="ticks"><li>Annonce de la date et des intervenants</li><li>Accès prioritaire aux places</li><li>Aucun spam, désinscription en un clic</li></ul>
       </div>
       <form class="card" id="sform">
         <label class="f">Prénom<input type="text" name="prenom" required placeholder="Votre prénom" autocomplete="given-name"></label>
         <label class="f">Adresse e-mail<input type="email" name="email" id="smail" required placeholder="vous@exemple.com" autocomplete="email"></label>
+        <label class="f">Numéro WhatsApp<input type="tel" name="whatsapp" required inputmode="tel" placeholder="+509 3X XX XXXX" autocomplete="tel"></label>
         <label class="f">Vous êtes
           <select name="profil" required><option value="" disabled selected>Choisissez…</option><option>Étudiant·e</option><option>Jeune professionnel·le</option><option>Professionnel·le confirmé·e</option><option>Entrepreneur·e</option><option>Autre</option></select></label>
-        <label class="consent"><input type="checkbox" required>J’accepte de recevoir les annonces de Bwat Sekrèm Talks par e-mail. Je peux me désinscrire à tout moment.</label>
+        <label class="consent"><input type="checkbox" required>J’accepte de recevoir les annonces de Bwat Sekrèm Talks par e-mail et WhatsApp. Je peux me désinscrire à tout moment.</label>
         <button class="btn go" type="submit">Je m’inscris</button>
         <div class="ok"><i>✓</i><b>Merci, c’est noté&nbsp;!</b><span>Vous serez parmi les premiers informés de la 2e édition.</span></div>
       </form>
@@ -316,32 +302,27 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;bo
 
 <footer><div class="in"><span>© 2026 Bwat Sekrèm Talks · Apprendre. Inspirer. Construire ensemble.</span><span>Maquette · le reste de la page reste inchangé</span></div></footer>
 
-<div class="modal" id="modal"><button class="close" id="close" aria-label="Fermer">×</button>
-  <video id="rv" controls playsinline preload="none" poster="https://bwatsekremtalks.github.io/admin/recap/recap-apercu.jpg"><source src="https://bwatsekremtalks.github.io/admin/recap/recap-1re-edition.mp4" type="video/mp4"></video></div>
 
 <script>
-// titre : apparition mot par mot
-const h = document.getElementById('h1'); let i = 0;
-h.childNodes.forEach(n => { if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(t => { if (!t.trim()) { f.append(t); return; } const s = document.createElement('span'); s.className = 'w'; s.textContent = t; s.style.animationDelay = (.15 + i++ * .08) + 's'; f.append(s); }); n.replaceWith(f); } else { n.classList.add('w'); n.style.animationDelay = (.15 + i++ * .08) + 's'; } });
-// diaporama de fond
-const sl = [...document.querySelectorAll('#slides img')]; let k = 0;
-setInterval(() => { sl[k].classList.remove('on'); k = (k + 1) % sl.length; sl[k].classList.add('on'); }, 6500);
-// bande de photos
-const tr = document.getElementById('track');
-const ph = ['pub2','ene12','team7','mod1','ene9','team16','mc1','pub11','ene3','pub5','ene4','team9'];
-[...ph, ...ph].forEach(n => { const im = new Image(); im.src = `hd/${n}.jpg`; im.alt = ''; im.loading = 'lazy'; tr.append(im); });
+// vidéo du hero : pause / son
+const v = document.getElementById('v'), pp = document.getElementById('pp'), snd = document.getElementById('snd'), tip = document.getElementById('tip'), pg = document.getElementById('pg');
+const I = { pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>', play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>',
+  off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>', on: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>' };
+const ui = () => { pp.innerHTML = v.paused ? I.play : I.pause; pp.ariaLabel = v.paused ? 'Lecture' : 'Pause'; snd.innerHTML = v.muted ? I.off : I.on; snd.ariaLabel = v.muted ? 'Activer le son' : 'Couper le son'; tip.classList.toggle('hide', !v.muted); };
+const unmute = () => { v.muted = false; v.volume = 1; v.play(); };
+pp.onclick = () => v.paused ? v.play() : v.pause();
+snd.onclick = () => v.muted ? unmute() : (v.muted = true);
+tip.onclick = unmute;
+['play', 'pause', 'volumechange'].forEach(e => v.addEventListener(e, ui));
+v.addEventListener('timeupdate', () => { pg.style.width = (v.currentTime / v.duration * 100 || 0) + '%'; });
+ui();
 // apparition au défilement + compteurs
 const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('vis'); io.unobserve(e.target);
   e.target.querySelectorAll('[data-n]').forEach(el => { const end = +el.dataset.n, t0 = performance.now(); const step = t => { const p = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }); }), { threshold: .15 });
 document.querySelectorAll('.reveal').forEach((el, j) => { el.style.transitionDelay = (j % 4) * 80 + 'ms'; io.observe(el); });
 // formulaires (maquette : rien n'est envoyé)
-document.getElementById('hform').onsubmit = e => { e.preventDefault(); document.getElementById('smail').value = document.getElementById('hmail').value; document.getElementById('inscription').scrollIntoView(); document.querySelector('#sform input[name=prenom]').focus({ preventScroll: true }); };
+document.getElementById('hform').onsubmit = e => { e.preventDefault(); e.target.classList.add('sent'); };
 document.getElementById('sform').onsubmit = e => { e.preventDefault(); e.target.classList.add('sent'); };
-// fenêtre du récap
-const m = document.getElementById('modal'), v = document.getElementById('rv');
-document.getElementById('open').onclick = () => { m.classList.add('on'); v.play(); };
-const shut = () => { v.pause(); m.classList.remove('on'); };
-document.getElementById('close').onclick = shut; m.onclick = e => { if (e.target === m) shut(); }; addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
 </script>
 </body>
 </html>

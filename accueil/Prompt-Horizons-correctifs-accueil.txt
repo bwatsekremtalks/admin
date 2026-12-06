@@ -1,0 +1,42 @@
+Fais les modifications suivantes sur la page d'accueil. Référence visuelle : https://bwatsekremtalks.github.io/admin/accueil/
+Ne touche à rien d'autre.
+
+══════ 1. BUG URGENT : la page remonte toute seule pendant le défilement ══════
+Problème : quand l'adresse contient une ancre (par exemple bwatsekremtalks.com/#intervenant après un clic dans le menu), le composant qui gère le défilement vers l'ancre (useLayoutEffect qui lit location.hash, appelle scrollIntoView puis relance des minuteries à 60, 200, 500, 1000, 1600, 2400, 3500 et 5000 ms et à chaque chargement d'image) ramène la page sur l'ancre pendant que le visiteur fait défiler. Résultat : impossible d'atteindre le bas de la page.
+Corrige ainsi :
+- Le défilement vers l'ancre ne doit se faire qu'UNE fois par changement d'ancre.
+- Dès que le visiteur interagit (événements wheel, touchstart, touchmove, keydown, mousedown), annule immédiatement toutes les minuteries et tous les écouteurs « load » d'images en attente.
+- Ne relance plus le défilement après 1,5 s.
+- Après le défilement, retire l'ancre de l'adresse avec history.replaceState (sans recharger la page), pour qu'aucun nouveau rendu ne la relance.
+- Vérifie aussi que la barre de progression de la vidéo du hero ne provoque pas de nouveau rendu de toute la page (mets-la à jour directement sur l'élément, sans état React).
+
+══════ 2. LA 1RE ÉDITION EN CHIFFRES ══════
+- Retire l'étiquette « Chiffres d'exemple · à remplacer ».
+- Garde seulement 3 cartes (3 colonnes, aussi sur mobile) : « 250+ » participants dans la salle · « 4 » intervenants et modératrices · « 3h » de conversations et d'échanges.
+- Supprime la carte des certificats.
+
+══════ 3. INTERVENANTS : galerie « Ils sont intervenus à Bwat Sekrèm Talks » ══════
+- Place cette section juste après les chiffres et supprime l'ancienne section « Nos intervenants » (avec « Parmi les intervenants confirmés » et « D'autres intervenants seront annoncés prochainement »).
+- Sur-titre vert : « ÉDITION 01 · 22 NOVEMBRE 2026 ». Titre : « Ils sont intervenus à Bwat Sekrèm Talks. » À droite du titre, en gris : « Autour d'un sujet : « Du potentiel à la performance : comment se démarquer dans le monde professionnel ? » »
+- Une grille de 4 cartes (2 par ligne sur mobile), style galerie : carte blanche arrondie (22 px), grande photo verticale en haut (format 4/5, recadrée sur le visage), puis le nom en gras, la fonction en gris et l'entreprise en vert foncé. Au survol : la carte monte légèrement et la photo zoome doucement. Un clic sur la carte ouvre la biographie complète (le texte « Lire la suite » actuel) dans une fenêtre.
+  1. Woodmy Jean-Baptiste — Co-fondateur & CEO — Zero Loss Consulting · Haiti Talent Lab (photo actuelle de Woodmy)
+  2. Sebastien Douyon — Directeur de Ventes — Compagnie des Tabacs Comme Il Faut (photo actuelle)
+  3. Nickelson Duval — CEO — Pinacle Trucks & Solutions (photo actuelle)
+  4. Stevela Joseph — Manager des Opérations — Bwat Sekrèm (photo actuelle), avec une pastille vert lime « MODÉRATRICE » en haut à gauche de la photo.
+
+══════ 4. AVIS (remplace les 3 témoignages d'exemple) ══════
+- Retire l'étiquette « Textes et noms d'exemple · à remplacer ».
+- Sur-titre « VOS AVIS », titre « Ce qu'en disent les participants. » À droite : grand « 4,9/5 », 5 étoiles jaunes (#F5B400), « Note moyenne · 12 avis » et un lien « Lire tous les avis → » vers /avis. (Idéalement, calcule la note et le nombre à partir des avis publiés, comme la page /avis.)
+- 6 cartes (3 par ligne, 1 sur mobile). Pas de photo : un rond vert pâle avec les initiales. Étoiles seulement quand une note est indiquée.
+  1. Jean-Yvenel Théodore · Professionnel — « Cette première édition de Bwat Sekrèm Talks a été une véritable master class, d'un très haut niveau. De l'organisation au calibre des intervenants, tout était parfait. »
+  2. Davidson Luckson · Étudiant · ★★★★ — « Mwen sòti nan aktivite sa a ak yon lespwi ki pi rich, yon kanè nòt ki byen ranpli, epi sitou ak nouvo refleksyon ak konesans. »
+  3. Romélus Didley · Professionnel · ★★★★★ — « Participer à Bwat Sekrèm Talks a été une expérience très enrichissante pour moi. J'ai eu l'occasion de rencontrer de nouvelles personnes et d'échanger avec des participants inspirants. »
+  4. Leslyne Ferdinand · Participante — « Merci à vous d'avoir pensé à une telle opportunité pour nous, les universitaires… J'attends déjà le second événement. »
+  5. Ad Wilkings Gabriel · Professionnel · ★★★★★ — « À propos des intervenants : ils sont doués dans leur domaine respectif. J'ai beaucoup appris et mettrai ces informations en pratique. »
+  6. Ruthline · Bénévole · ★★★★★ — « Se te yon eksperyans ekstraòdinè, chaje ak bèl moman, aprantisaj, rankont ak pataj. »
+
+══════ 5. PARTENAIRES ET SPONSORS (remplace les 6 emplacements vides) ══════
+- Retire l'étiquette « Logos à ajouter ». Sur-titre « ILS NOUS ONT SOUTENUS », titre « Ils ont rendu la 1re édition possible. »
+- Deux cartes blanches côte à côte (l'une sous l'autre sur mobile), chacune avec un petit titre gris en majuscules et 2 logos dans des cases blanches (hauteur 130 px, logo centré sans être déformé) :
+  • PARTENAIRES : Zero Loss Consulting https://bwatsekremtalks.github.io/admin/accueil/logos/zero-loss.jpg et Mache Lokal Nò https://bwatsekremtalks.github.io/admin/accueil/logos/mache-lokal-no.jpg (les deux renvoient vers /partenaires).
+  • SPONSORS : Univers-Cell Écran https://bwatsekremtalks.github.io/admin/accueil/logos/univers-cell-ecran.png et Univers-Cell https://bwatsekremtalks.github.io/admin/accueil/logos/univers-cell.png (hauteur max 54 px pour ces deux logos horizontaux).

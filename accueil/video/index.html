@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modèles vidéo · Bwat Sekrèm Talks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800;9..40,900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D2D4A;--navy2:#071A30;--lime:#8AD04F;--green:#5DB033;--deep:#3f7d1f;--line:#e3e9f1;--bg:#f4f7fb;--muted:#5b6f86}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* sélecteur de modèle (maquette uniquement) */
+.pick{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px;font-weight:800}
+.pick a{padding:9px 16px;border-radius:999px;color:var(--navy);white-space:nowrap}
+.pick a.on{background:var(--navy);color:#fff}
+
+/* menu */
+.nav{height:76px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100vw - 1240px)/2));border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;line-height:1.02;font-size:15px}
+.brand svg{width:40px;height:40px}
+.links{display:flex;gap:28px;font-weight:500;font-size:15.5px}
+.ctas{display:flex;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px}
+.pill svg{width:17px;height:17px}
+.pill.dark{background:var(--deep);color:#fff}.pill.lime{background:var(--lime);color:var(--navy)}
+@media (max-width:1020px){.links{display:none}}
+@media (max-width:560px){.pill.dark{display:none}}
+
+/* éléments communs */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.vbox{position:relative;overflow:hidden;background:#000}
+.vbox video{display:block;width:100%;height:100%;object-fit:cover}
+.ctrl{position:absolute;right:16px;bottom:16px;display:flex;gap:10px;z-index:3}
+.ctrl button{width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(7,26,48,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.ctrl button:hover{background:rgba(7,26,48,.8)}
+.ctrl svg{width:22px;height:22px}
+.sound-tip{position:absolute;left:16px;bottom:16px;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:var(--lime);color:var(--navy);font-weight:800;font-size:14px;border:0;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.3);animation:bob 2.4s ease-in-out infinite}
+.sound-tip svg{width:18px;height:18px}
+.sound-tip.hide{display:none}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18);z-index:3}
+.bar i{display:block;height:100%;width:0;background:var(--lime)}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.chip svg{width:18px;height:18px}
+h1{font-weight:900;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1 em{font-style:normal;color:var(--lime)}
+.lead{font-size:clamp(16px,1.35vw,18.5px);line-height:1.55}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:999px;font:800 17px "DM Sans",sans-serif;border:0;cursor:pointer;transition:transform .2s;width:100%}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+.btn.lime{background:linear-gradient(90deg,var(--lime),#5DB033);color:var(--navy)}
+.btn.white{background:#fff;color:var(--navy)}
+.btn.out{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.mail{display:flex;gap:6px;padding:6px;border-radius:999px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.mail input{flex:1;min-width:0;border:0;outline:0;font:500 16px "DM Sans",sans-serif;padding:0 8px 0 18px;color:var(--navy);background:transparent}
+.mail button{height:48px;padding:0 20px;border-radius:999px;border:0;cursor:pointer;font:800 15.5px "DM Sans",sans-serif;background:var(--lime);color:var(--navy);white-space:nowrap}
+.small{font-size:13px;opacity:.75;margin-top:10px}
+
+/* ===================== MODÈLE 1 : côte à côte (2 cartes) ===================== */
+.m1{padding:clamp(18px,3vw,32px) 0 clamp(26px,4vw,44px);background:
+   radial-gradient(900px 500px at 85% 10%,rgba(138,208,79,.35),transparent 60%),
+   radial-gradient(800px 600px at 10% 100%,rgba(60,140,210,.45),transparent 60%),
+   linear-gradient(135deg,#071A30,#0D2D4A 55%,#123f63)}
+.m1 .in{width:min(1240px,100% - 32px);margin:0 auto;display:grid;grid-template-columns:1.62fr 1fr;gap:18px;min-height:calc(100svh - 76px - 70px);max-height:760px}
+.m1 .frame{border-radius:32px;padding:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04)}
+.m1 .vbox{border-radius:22px;height:100%}
+.m1 .txt{border-radius:32px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.m1 .chip{background:rgba(255,255,255,.1);align-self:flex-start;color:#e5f0fb}
+.m1 h1{font-size:clamp(32px,3.3vw,48px)}
+.m1 .lead{color:#cfe0f2}
+.m1 .acts{display:grid;gap:12px;margin-top:8px}
+@media (max-width:900px){.m1 .in{grid-template-columns:minmax(0,1fr);max-height:none;min-height:0}.m1 .vbox{aspect-ratio:16/9;height:auto}}
+
+/* ===================== MODÈLE 2 : cinéma (vidéo plein cadre + carte flottante) ===================== */
+.m2{background:var(--navy2);padding:14px}
+.m2 .vbox{height:calc(100svh - 76px - 28px);min-height:540px;border-radius:32px}
+.m2 .vbox::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,26,48,.85) 0%,rgba(7,26,48,.35) 45%,rgba(7,26,48,0) 70%),linear-gradient(0deg,rgba(7,26,48,.7),transparent 35%);pointer-events:none}
+.m2 .txt{position:absolute;z-index:2;left:clamp(20px,4vw,64px);top:50%;transform:translateY(-50%);width:min(500px,100% - 40px);color:#fff;display:flex;flex-direction:column;gap:18px}
+.m2 .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);align-self:flex-start;color:#e5f0fb}
+.m2 h1{font-size:clamp(36px,4.4vw,64px);text-shadow:0 6px 30px rgba(0,0,0,.4)}
+.m2 .lead{color:#dbe8f5}
+.m2 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}
+.m2 .row .mail{flex:1 1 300px;min-width:0}
+.m2 .ghost{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:800;background:none;border:0;cursor:pointer;font-family:inherit;font-size:16px}
+.m2 .ghost span{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.5);display:grid;place-items:center}
+.m2 .sound-tip{left:auto;right:136px}
+@media (max-width:760px){
+  .m2 .vbox{height:auto;min-height:0;border-radius:24px;display:flex;flex-direction:column;background:var(--navy2)}
+  .m2 .vbox video{aspect-ratio:16/9;height:auto}
+  .m2 .vbox::after{display:none}
+  .m2 .txt{position:static;transform:none;width:auto;padding:22px 18px 26px}
+  .m2 .ctrl{top:calc((100vw - 28px) * 9 / 16 - 64px);bottom:auto}
+  .m2 .sound-tip{top:calc((100vw - 28px) * 9 / 16 - 64px);bottom:auto;left:16px;right:auto}
+  .m2 .bar{top:calc((100vw - 28px) * 9 / 16 - 4px);bottom:auto}
+}
+
+/* ===================== MODÈLE 3 : clair, vidéo encadrée à droite ===================== */
+.m3{background:radial-gradient(700px 500px at 90% 20%,rgba(138,208,79,.22),transparent 60%),linear-gradient(#fff,#f4f7fb)}
+.m3 .in{width:min(1240px,100% - 32px);margin:0 auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,4vw,60px);align-items:center;min-height:calc(100svh - 76px);padding:clamp(30px,5vh,56px) 0}
+.m3 .txt{display:flex;flex-direction:column;gap:20px}
+.m3 .chip{background:#eaf6df;color:var(--deep);align-self:flex-start}
+.m3 h1{font-size:clamp(38px,4.6vw,68px)}
+.m3 h1 em{color:var(--green);position:relative}
+.m3 .lead{color:var(--muted);max-width:520px}
+.m3 .mail{max-width:520px;border:1.5px solid var(--line);box-shadow:0 14px 40px rgba(13,45,74,.1)}
+.m3 .mail button{background:var(--navy);color:#fff}
+.m3 .proof{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:14.5px}
+.m3 .faces{display:flex}
+.m3 .faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid #fff;margin-left:-10px}
+.m3 .faces img:first-child{margin-left:0}
+.m3 .stage{position:relative}
+.m3 .stage::before{content:"";position:absolute;inset:-18px -18px 18px 18px;border-radius:36px;background:linear-gradient(135deg,var(--lime),#3c8cd2);z-index:-1;transform:rotate(2.5deg)}
+.m3 .vbox{border-radius:30px;aspect-ratio:16/10;box-shadow:0 40px 80px rgba(13,45,74,.3)}
+.m3 .badge{position:absolute;left:-22px;bottom:34px;z-index:4;background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 20px 40px rgba(13,45,74,.2);display:flex;gap:12px;align-items:center;font-weight:800;font-size:15px}
+.m3 .badge i{width:38px;height:38px;border-radius:12px;background:var(--lime);display:grid;place-items:center;font-style:normal}
+.m3 .badge small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.m3 .sound-tip{left:auto;right:136px}
+@media (max-width:900px){.m3 .in{grid-template-columns:minmax(0,1fr);min-height:0}.m3 .stage{margin:10px 10px 0}.m3 .badge{left:8px;top:-22px;bottom:auto;padding:10px 14px;font-size:14px}}
+
+@media (max-width:600px){.mail{flex-direction:column;border-radius:22px;padding:8px}.mail input{height:48px;text-align:center;padding:0 10px}.mail button{width:100%}.m1 .chip{font-size:11.5px;letter-spacing:.08em}}
+.mode{display:none}
+body.v1 .m1,body.v2 .m2,body.v3 .m3{display:block}
+.after{height:40vh;display:grid;place-items:center;color:#8aa0b7}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#"><svg viewBox="0 0 64 64"><path d="M14 22h30a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8V24z" fill="#0D2D4A"/><rect x="20" y="30" width="24" height="12" rx="3" fill="#fff"/><path d="M40 48l12 10-2-12z" fill="#0D2D4A"/><path d="M20 20c4-8 14-10 20-6 2 4-2 8-8 8H14z" fill="#74bb3c"/></svg><span>Bwat<br>Sekrèm<br>Talks</span></a>
+  <nav class="links"><a>Vision</a><a>Intervenants</a><a>Thèmes</a><a>Éditions</a><a>Partenaires</a><a>Expériences</a></nav>
+  <div class="ctas"><a class="pill dark" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Mon certificat</a><a class="pill lime" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Être informé·e</a></div>
+</header>
+
+<!-- ============ MODÈLE 1 ============ -->
+<section class="hero mode m1"><div class="in">
+  <div class="frame"><div class="vbox" data-v></div></div>
+  <div class="txt">
+    <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Cap-Haïtien · 1re édition · 22 nov. 2026</span>
+    <h1>« Ce n’était qu’un <em>début.</em> »</h1>
+    <p class="lead">Merci d’avoir fait de la 1re édition de Bwat Sekrèm Talks un succès. Des conversations qui interrogent le travail et font grandir les talents.</p>
+    <p class="lead">Laissez votre e-mail pour être parmi les premiers informés de la 2e édition.</p>
+    <div class="acts">
+      <form class="mail" onsubmit="event.preventDefault();this.innerHTML='<b style=&quot;padding:14px 18px&quot;>Merci, c’est noté&nbsp;!</b>'"><input type="email" required placeholder="Votre adresse e-mail"><button>Être informé·e</button></form>
+      <button class="btn white" data-full><svg viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>Voir le récap avec le son</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ MODÈLE 2 ============ -->
+<section class="hero mode m2">
+  <div class="vbox" data-v>
+    <div class="txt">
+      <span class="chip">1re édition · Salle comble</span>
+      <h1>Merci d’avoir fait de la 1re édition un <em>succès.</em></h1>
+      <p class="lead">Ce n’était qu’un début. Soyez les premiers informés de la 2e édition de Bwat Sekrèm Talks.</p>
+      <div class="row">
+        <form class="mail" onsubmit="event.preventDefault();this.innerHTML='<b style=&quot;padding:14px 18px&quot;>Merci, c’est noté&nbsp;!</b>'"><input type="email" required placeholder="Votre adresse e-mail"><button>Être informé·e</button></form>
+      </div>
+      <button class="ghost" data-full><span><svg width="14" height="14" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="#fff"/></svg></span>Revoir le récap depuis le début</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODÈLE 3 ============ -->
+<section class="hero mode m3"><div class="in">
+  <div class="txt">
+    <span class="chip">● 1re édition · 22 novembre 2026</span>
+    <h1>Merci d’avoir fait de la 1re édition un <em>succès.</em></h1>
+    <p class="lead">Une salle comble à l’Auditorium Oswald Durand, des voix inspirantes et des talents reconnus. Ce n’était qu’un début&nbsp;: la 2e édition se prépare.</p>
+    <form class="mail" onsubmit="event.preventDefault();this.innerHTML='<b style=&quot;padding:14px 18px&quot;>Merci, c’est noté&nbsp;!</b>'"><input type="email" required placeholder="Votre adresse e-mail"><button>Être informé·e</button></form>
+    <div class="proof"><span class="faces"><img src="../hd/ene10.jpg" alt=""><img src="../hd/ene6.jpg" alt=""><img src="../hd/ene1.jpg" alt=""><img src="../hd/ene12.jpg" alt=""></span>Rejoignez la communauté Bwat Sekrèm Talks</div>
+  </div>
+  <div class="stage">
+    <div class="vbox" data-v></div>
+    <div class="badge"><i>🎓</i><div>Certificats disponibles<small>Téléchargez le vôtre</small></div></div>
+  </div>
+</div></section>
+
+<div class="after">(suite de la page d’accueil)</div>
+
+<nav class="pick"><a href="?m=1">Modèle 1</a><a href="?m=2">Modèle 2</a><a href="?m=3">Modèle 3</a></nav>
+
+<script>
+const m = (new URLSearchParams(location.search).get('m') || '1').replace(/[^123]/g, '') || '1';
+document.body.classList.add('v' + m);
+document.querySelectorAll('.pick a')[m - 1].classList.add('on');
+const box = document.querySelector('.m' + m + ' [data-v]');
+const START = 4.5; // passe l'animation du logo
+box.insertAdjacentHTML('afterbegin', `
+  <video id="v" autoplay muted loop playsinline preload="auto" poster="../../recap/recap-apercu.jpg"><source src="../../recap/recap-1re-edition.mp4#t=${START}" type="video/mp4"></video>
+  <button class="sound-tip" id="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Activer le son</button>
+  <div class="ctrl"><button id="pp" aria-label="Pause"></button><button id="snd" aria-label="Activer le son"></button></div>
+  <div class="bar"><i id="pg"></i></div>`);
+const v = document.getElementById('v'), pp = document.getElementById('pp'), snd = document.getElementById('snd'), tip = document.getElementById('tip'), pg = document.getElementById('pg');
+const I = {
+  pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>',
+  off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>',
+  on: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>'
+};
+const ui = () => { pp.innerHTML = v.paused ? I.play : I.pause; pp.ariaLabel = v.paused ? 'Lecture' : 'Pause'; snd.innerHTML = v.muted ? I.off : I.on; snd.ariaLabel = v.muted ? 'Activer le son' : 'Couper le son'; tip.classList.toggle('hide', !v.muted); };
+pp.onclick = () => { v.paused ? v.play() : v.pause(); };
+const unmute = () => { v.muted = false; v.volume = 1; v.play(); ui(); };
+snd.onclick = () => { v.muted ? unmute() : (v.muted = true, ui()); };
+tip.onclick = unmute;
+document.querySelectorAll('[data-full]').forEach(b => b.onclick = () => { v.currentTime = 0; unmute(); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+['play', 'pause', 'volumechange'].forEach(e => v.addEventListener(e, ui));
+v.addEventListener('timeupdate', () => { pg.style.width = (v.currentTime / v.duration * 100 || 0) + '%'; });
+ui();
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+Refais le haut de la page d'accueil en suivant exactement la maquette ci-dessous. Référence visuelle à reproduire : https://bwatsekremtalks.github.io/admin/accueil/
+Langue : français, vouvoiement. Police : DM Sans. Couleurs : bleu nuit #0D2D4A, bleu très foncé #071A30, vert lime #8AD04F, vert #5DB033, vert foncé #3f7d1f, fond clair #f4f7fb.
+Toutes les photos sont hébergées ici (utilise ces liens tels quels) :
+https://bwatsekremtalks.github.io/admin/accueil/hd/NOM.jpg  (NOM = le nom indiqué entre crochets, par exemple [pub1] → https://bwatsekremtalks.github.io/admin/accueil/hd/pub1.jpg)
+
+══════ 1. MENU ══════
+- Retire tous les emojis du menu (« ✨ Expériences » devient « Expériences », « 🎓 Mon certificat » devient « Mon certificat » avec une petite icône de toque au trait).
+- Le menu reste collé en haut pendant le défilement (sticky).
+- Remplace le bouton vert « WhatsApp » par un bouton vert lime « Être informé·e » (petite icône d'enveloppe) qui fait défiler la page jusqu'à la section #inscription.
+
+══════ 2. HERO (première section) ══════
+- Pleine largeur, hauteur = écran moins le menu, coins arrondis en bas (44 px, 30 px sur mobile).
+- FOND : un diaporama de 4 photos qui se fondent l'une dans l'autre toutes les 6,5 s, avec un zoom très lent sur chaque photo : [pub1], [duv1], [mod4], [pub6]. Retire l'ancienne vidéo de fond.
+- Par-dessus : dégradé sombre
+  radial-gradient(ellipse 70% 60% at 50% 46%, rgba(7,26,48,.74), rgba(7,26,48,.52) 60%, rgba(7,26,48,.38)),
+  linear-gradient(180deg, rgba(7,26,48,.55) 0%, rgba(7,26,48,.15) 30%, rgba(7,26,48,.2) 60%, rgba(7,26,48,.96) 100%)
+  + un léger grain animé + deux halos flous (vert en haut à gauche, bleu en bas à droite).
+- CONTENU sur UNE seule colonne CENTRÉE (max 980 px), dans cet ordre :
+  a) Pastille en verre dépoli avec un point vert qui pulse : « 1RE ÉDITION · SALLE COMBLE · 22 NOVEMBRE 2026 ».
+  b) Titre blanc, graisse 900, taille clamp(40px, min(7.2vw,10vh), 104px), interligne 0.96 : « Merci d'avoir fait de la 1re édition un succès. » — « succès. » en vert lime avec un trait vert dessiné à la main qui se trace en dessous. Les mots apparaissent un par un.
+  c) Paragraphe (max 640 px, centré) : « Des conversations qui interrogent le travail et font grandir les talents. Ce n'était qu'un début : soyez les premiers informés de la 2e édition. » (« Ce n'était qu'un début : » en gras blanc).
+  d) FORMULAIRE E-MAIL en forme de pilule en verre dépoli (largeur max 560 px) : un champ « Votre adresse e-mail » + un bouton vert lime « Être informé·e ». Quand on valide, l'adresse est recopiée dans le formulaire de la section #inscription et la page défile jusqu'à elle. Sur mobile, le champ et le bouton passent l'un sous l'autre, pleine largeur.
+  e) Petite ligne grise : « Une annonce par e-mail, pas de spam. Désinscription en un clic. »
+  f) Une ligne avec : un bouton rond blanc avec triangle « lecture » + « Voir le récap » (sous-titre « La 1re édition en 3 minutes ») qui ouvre la vidéo dans une fenêtre par-dessus la page (vidéo : https://bwatsekremtalks.github.io/admin/recap/recap-1re-edition.mp4 , image d'aperçu : https://bwatsekremtalks.github.io/admin/recap/recap-apercu.jpg , fermeture par ×, clic à l'extérieur ou touche Échap) ; et à côté « Auditorium Oswald Durand, Cap-Haïtien » avec une icône de lieu verte.
+- EN BAS du hero : une bande de photos qui défile en continu (coins arrondis 14 px, fondu sur les bords) : [pub2] [ene12] [team7] [mod1] [ene9] [team16] [mc1] [pub11] [ene3] [pub5] [ene4] [team9].
+
+══════ 3. LA 1RE ÉDITION EN CHIFFRES ══════
+- Petit sur-titre vert « LA 1RE ÉDITION EN CHIFFRES », titre « Une première qui a rempli la salle. »
+- 4 cartes blanches arrondies (2 par ligne sur mobile), avec un compteur qui monte quand la section apparaît :
+  « 350+ » participants dans la salle · « 6 » intervenants et modératrices · « 4h » de conversations et d'échanges · « 200+ » certificats de participation.
+  (Le « + » et le « h » en vert.)
+- ⚠️ CES CHIFFRES SONT DES EXEMPLES : je vais les remplacer par les vrais. Prévois-les faciles à modifier.
+
+══════ 4. MOMENTS FORTS ══════
+- Section sur fond bleu très foncé #071A30, coins arrondis 44 px. Sur-titre vert lime « MOMENTS FORTS », titre blanc « Ce que nous avons vécu ensemble. », texte : « Des intervenants inspirants, une salle engagée et une équipe de bénévoles mobilisée du début à la fin. »
+- Galerie en mosaïque (4 colonnes, sans trou) avec une étiquette arrondie sur chaque photo et un léger zoom au survol :
+  [duv2] grande (2×2) « Des voix inspirantes » · [pub7] large « Une salle comble » · [mc2] « Le MC » · [ene6] haute « L'énergie au rendez-vous » · [mod3] large « Rencontres » · [pub4] « Un public engagé » · [team18] large « L'équipe » · [pub2] large « Des échanges riches ».
+  Sur mobile : 2 colonnes.
+- Bouton contour blanc « Voir toutes les photos → » (lien vers la galerie / page Éditions).
+
+══════ 5. TÉMOIGNAGES ══════
+- Sur-titre « ILS Y ÉTAIENT », titre « Ce qu'en disent les participants. »
+- 3 cartes blanches (1 par ligne sur mobile) : guillemets verts, texte, puis photo ronde + nom + profil. Photos : [ene10], [ene6], [ene1].
+- ⚠️ Mets pour l'instant des textes et des noms d'exemple (« Prénom Nom », « Participante · Étudiante ») : je les remplacerai par de vrais témoignages.
+
+══════ 6. PARTENAIRES ══════
+- Sur-titre « PARTENAIRES », titre « Ils ont rendu la 1re édition possible. »
+- 6 emplacements de logos (6 par ligne, 3 sur mobile), fond blanc, bord fin. Je fournirai les logos.
+
+══════ 7. INSCRIPTION (id="inscription") ══════
+- Grande carte arrondie (36 px) avec la photo [team19] en fond, recouverte d'un dégradé bleu nuit (très foncé à gauche, plus transparent à droite).
+- À gauche : sur-titre « 2E ÉDITION », titre « Soyez les premiers informés. », texte « Laissez votre adresse e-mail : vous recevrez la date, le thème et l'ouverture des inscriptions de la 2e édition avant tout le monde. », et 3 puces avec coche verte : « Annonce de la date et des intervenants », « Accès prioritaire aux places », « Aucun spam, désinscription en un clic ».
+- À droite : formulaire en verre dépoli avec Prénom (obligatoire), Adresse e-mail (obligatoire, format vérifié), « Vous êtes » (liste : Étudiant·e, Jeune professionnel·le, Professionnel·le confirmé·e, Entrepreneur·e, Autre), case à cocher obligatoire « J'accepte de recevoir les annonces de Bwat Sekrèm Talks par e-mail. Je peux me désinscrire à tout moment. », bouton vert lime pleine largeur « Je m'inscris ».
+- ENREGISTREMENT : enregistre chaque inscription dans la base de données du site (table « inscriptions_2e_edition » : prénom, e-mail, profil, date). Refuse les doublons d'e-mail sans afficher d'erreur technique. Les données ne doivent être visibles que par l'administrateur.
+- Après l'envoi, remplace le formulaire par : une coche verte, « Merci, c'est noté ! » et « Vous serez parmi les premiers informés de la 2e édition. »
+- Sur mobile, le texte passe au-dessus du formulaire.
+
+══════ 8. ANIMATIONS ET ACCESSIBILITÉ ══════
+- Les sections apparaissent en douceur (fondu + légère montée) quand on fait défiler la page.
+- Si l'appareil a activé « réduire les animations », coupe toutes les animations.
+- Ne touche pas au reste de la page (sections suivantes et pied de page).

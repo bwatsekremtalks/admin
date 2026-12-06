@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');require('fs').mkdirSync(__dirname+'/out',{recursive:true});
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
+await p.goto('file://'+__dirname+'/anim/index.html',{waitUntil:'load'});await p.evaluate(()=>window.ready);
+await p.evaluate(()=>{window.seek(5.9);
+ const dg=document.getElementById('idig');dg.style.transform='scale(.86)';
+ const d=document.createElement('div');d.style.cssText='position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center;align-items:center;gap:20px';
+ d.innerHTML='<img src="img/bst-blanc.png" style="width:88px"><b style="font:700 36px/1.05 \'Bricolage Grotesque\';letter-spacing:-.01em;text-align:left">Bwat Sekrèm<span style="display:block;font:500 17px \'DM Sans\';letter-spacing:.26em;opacity:.85;margin-top:6px">TALKS</span></b>';
+ document.getElementById('cam').appendChild(d)});
+await p.screenshot({path:__dirname+'/out/couverture-reel.png',type:'png'});
+await b.close()})();

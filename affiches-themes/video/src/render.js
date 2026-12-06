@@ -1,4 +1,5 @@
-// usage: node render.js <outDir> [workers=4] [fromFrame=0] [toFrame=1740]
+// usage: [ANIM=anim|anim2|anim3] [SUB=8] node render.js <outDir> [workers=4] [fromFrame=0] [toFrame=1740]
+//   ANIM = dossier de l'animation à rendre (anim = modèle 1, anim2 = modèle 2 « Éditorial », anim3 = modèle 3 « Pop »)
 // 4 sub-samples per output frame (1/240 s apart = 180° shutter) -> blended later by ffmpeg (motion blur)
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const FPS=30,SUB=+(process.env.SUB||4),SUBDT=1/(60*SUB),DUR=58,N=FPS*DUR,CH=15;   // SUB samples spread over 1/60 s (180° shutter)
@@ -10,7 +11,7 @@ async function worker(w){
  const b=await chromium.launch({args:['--disable-checker-imaging']});
  const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
  p.on('pageerror',e=>console.log('PAGEERR',e.message));
- await p.goto('file://'+__dirname+'/anim/index.html',{waitUntil:'load'});await p.evaluate(()=>window.ready);
+ await p.goto('file://'+__dirname+'/'+(process.env.ANIM||'anim')+'/index.html',{waitUntil:'load'});await p.evaluate(()=>window.ready);
  const cdp=await p.context().newCDPSession(p);
  const shot=async()=>Buffer.from((await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:96})).data,'base64');
  for(;;){const c=chunks.shift();if(!c)break;
